@@ -2,12 +2,15 @@
 
 Screen mirroring for Sailfish OS: the phone screen is shown in a PC web browser and the phone is controlled from there, over Wi-Fi or USB, on an encrypted and password-protected connection.
 
-**Status:** first version, 0.1.0. Tested on the Sailfish OS emulator and on a Jolla Phone 2026 over Wi-Fi and USB. Not yet verified: landscape orientation, browsers other than those listed below over a real network, and some conditions of use. Packages are unsigned and are not in a store.
+**Status:** first version, 0.1.0. Tested on the Sailfish OS emulator and on a Jolla Phone 2026 over Wi-Fi and USB. Not yet verified: ~~landscape orientation,~~ browsers other than those listed below ~~over a real network~~, and some conditions of use. Packages are unsigned and are not in a store, but build is run on Github actions.
 
-![Flying Fish on the phone, stopped, with the Start button](docs/screenshots/stopped.png)
-![Flying Fish on the phone, running, showing the password, the address and the certificate fingerprint](docs/screenshots/running.png)
-![Flying Fish on the phone with a PC connected, and the notification of the connection](docs/screenshots/connected.png)
-![The phone screen shown in a PC web browser, with the toolbar above it](docs/screenshots/browser.png)
+| Main screen, stopped | Main screen, running | Main screen, connected |
+| --- | --- | --- |
+| ![](docs/screenshots/stopped.png) | ![](docs/screenshots/running.png) | ![](docs/screenshots/connected.png) |
+
+| The phone screen shown in a PC web browser, with the toolbar above it |
+| --- |
+| ![](docs/screenshots/browser.png) |
 
 The screenshots come from the emulator; the password and addresses in them are valid for one run only.
 
