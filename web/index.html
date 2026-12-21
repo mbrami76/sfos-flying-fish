@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Michele Brami -->
+<!-- REQ-COMP-001, REQ-COMP-002 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying Fish</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="login">
+  <h1>Flying Fish</h1>
+  <label for="password">Password shown on the phone</label>
+  <!-- a plain text field and no form: the browser is not invited to save the password -->
+  <input id="password" type="text" maxlength="32" placeholder="xxx-xxx-xxx" autocomplete="off"
+         autocapitalize="none" autocorrect="off" spellcheck="false">
+  <button id="connect" type="button">Connect</button>
+  <p id="login-message" role="status"></p>
+</main>
+<div id="viewer" hidden>
+  <div id="toolbar">
+    <button id="quality" type="button">Quality 100 %</button>
+    <button id="rotate" type="button">Rotate</button>
+    <button id="orientation" type="button">Orientation: own</button>
+    <button id="fullscreen" type="button">Full screen</button>
+    <button id="phone" type="button" aria-controls="panel" aria-expanded="false">Phone</button>
+    <button id="disconnect" type="button">Disconnect</button>
+    <span id="mode">Text: -</span>
+    <button id="retry-clipboard" type="button" hidden>Try clipboard again</button>
+    <span id="notice" role="status"></span>
+  </div>
+  <div id="body">
+  <div id="stage">
+    <canvas id="screen" aria-label="Phone screen" hidden></canvas>
+    <textarea id="keys" aria-label="Keyboard input for the phone" autocomplete="off"
+              autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
+  </div>
+    <aside id="panel" aria-label="Phone overview" hidden>
+      <div class="head"><h2>Phone</h2><button id="panel-close" type="button">Close</button></div>
+      <dl>
+      <div class="item"><dt>Your storage</dt><dd id="v-data">&ndash;</dd><dd class="bar"><div id="b-data"></div></dd></div>
+      <div class="item"><dt>System storage</dt><dd id="v-system">&ndash;</dd><dd class="bar"><div id="b-system"></div></dd></div>
+      <div class="item"><dt>Memory</dt><dd id="v-memory">&ndash;</dd><dd class="bar"><div id="b-memory"></div></dd></div>
+      <div class="item"><dt>CPU</dt><dd id="v-cpu">&ndash;</dd><dd class="bar"><div id="b-cpu"></div></dd></div>
+      <div class="item"><dt>Battery</dt><dd id="v-battery">&ndash;</dd><dd class="bar"><div id="b-battery"></div></dd></div>
+      <div class="item"><dt>Wi-Fi</dt><dd id="v-wifi">&ndash;</dd><dd class="bar"><div id="b-wifi"></div></dd></div>
+      <div class="item"><dt>USB</dt><dd id="v-usb">&ndash;</dd></div>
+      <div class="item"><dt>Mobile data</dt><dd id="v-mobile">&ndash;</dd></div>
+      <div class="item"><dt>Other network</dt><dd id="v-other">&ndash;</dd></div>
+      <div class="item"><dt>This connection</dt><dd id="v-carrier">&ndash;</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

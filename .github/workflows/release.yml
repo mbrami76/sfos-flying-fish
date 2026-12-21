@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+# Builds the packages for the phone (aarch64) and the emulator (i486) in the Sailfish OS platform SDK
+# container and runs the host tests. A tag that starts with "v" also creates a release with the packages
+# attached; a tag that contains "rc" is marked as a pre-release. Pushes to main and pull requests only
+# build, test and keep the packages as an artifact.
+name: Build packages
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  # Release of the build target, which is also the tag of the container image. The image holds the targets
+  # of all architectures and is published by a third party.
+  # The sources use MDConfItem of mlite5, which Sailfish OS provides from 5.1, so an older image does not build.
+  RELEASE: 5.1.0.11
+  SDK_IMAGE: coderus/sailfishos-platform-sdk
+
+jobs:
+  build:
+    # Not ubuntu-latest: the sb2d program of the SDK is a 32-bit program, and Docker 29.4.2, on the Ubuntu
+    # 26.04 runner, blocks the socket call of such programs. Docker 29.4.3 and later do not.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Only the committed files, without .git: the SDK would otherwise add the branch, a time stamp and
+      # the commit hash to the package version, which is the one in the spec.
+      - name: Export the sources
+        run: |
+          mkdir "$RUNNER_TEMP/src"
+          git archive --format=tar HEAD | tar -x -C "$RUNNER_TEMP/src"
+
+      # The sources are copied into the home directory of the container user, because the build
+      # environment of the SDK does not see other paths, and the build directory is outside that copy.
+      # The container user is not the runner user, hence the writable output directory. The limit of open
+      # files is set because zypper in the container runs for a very long time when the Docker host passes
+      # on a limit near one billion.
+      # The host tests run first, for the emulator target: the build requirements of the spec are installed
+      # first (the test library among them), and a failing test program stops the run.
+      - name: Host tests
+        run: |
+          docker run --rm --ulimit nofile=1024:524288 \
+            -v "$RUNNER_TEMP/src:/src:ro" \
+            -e TARGET="SailfishOS-$RELEASE-i486" \
+            "$SDK_IMAGE:$RELEASE" \
+            bash -exc '
+              cp -r /src "$HOME/src"
+              mkdir "$HOME/test" && cd "$HOME/test"
+              mb2 -t "$TARGET" build-init
+              mb2 -t "$TARGET" -s "$HOME/src/rpm/sfos-flying-fish.spec" build-requires
+              mb2 -t "$TARGET" build-shell qmake "$HOME/src/sfos-flying-fish.pro" CONFIG+=hostbuild
+              mb2 -t "$TARGET" build-shell make -j4
+              mb2 -t "$TARGET" build-shell make check 2>&1 | tee check.log
+              grep -q "^Totals" check.log
+              ! grep -qE "^FAIL|\*\*\* \[|Totals: [0-9]+ passed, [1-9][0-9]* failed" check.log
+            '
+
+      - name: Build
+        run: |
+          mkdir RPMS
+          chmod a+w RPMS
+          for arch in aarch64 i486; do
+            echo "::group::Build $arch"
+            docker run --rm --ulimit nofile=1024:524288 \
+              -v "$RUNNER_TEMP/src:/src:ro" -v "$PWD/RPMS:/out" \
+              -e TARGET="SailfishOS-$RELEASE-$arch" \
+              "$SDK_IMAGE:$RELEASE" \
+              bash -exc 'cp -r /src "$HOME/src" && mkdir "$HOME/build" && cd "$HOME/build" && mb2 -t "$TARGET" build "$HOME/src" && cp RPMS/*.rpm /out/'
+            echo "::endgroup::"
+          done
+
+      - name: Checksums
+        run: |
+          cd RPMS
+          sha256sum *.rpm > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          if-no-files-found: error
+          path: |
+            RPMS/*.rpm
+            RPMS/SHA256SUMS
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Get the packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: RPMS
+
+      - name: Release
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          prerelease: ${{ contains(github.ref_name, 'rc') }}
+          fail_on_unmatched_files: true
+          body: |
+            Unsigned packages. Verify with SHA256SUMS. Installation: see the README.
+
+            aarch64: phone. i486: emulator. The package is not in the store; installing it needs Developer mode on the phone.
+          files: |
+            RPMS/*.rpm
+            RPMS/SHA256SUMS

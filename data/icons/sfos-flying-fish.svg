@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Michele Brami -->
+<!-- REQ-PROC-001: the application icon, two f strokes leaving the water, in the launcher shape of
+     the platform: two opposite corners fully round, two almost sharp. The PNG files of the other
+     folders are made from this one. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="172" viewBox="0 0 172 172">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#062a63"/>
+      <stop offset="1" stop-color="#1583cf"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4fcdfb"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sea)" d="M86 1 H168 Q171 1 171 4 V86 A85 85 0 0 1 86 171 H4 Q1 171 1 168 V86 A85 85 0 0 1 86 1 Z"/>
+  <g transform="translate(86 86) scale(0.14) translate(-612 -598)">
+    <path id="f" fill="url(#light)" d="M150 978 C285 900 350 750 405 540 C475 290 595 210 715 210 C750 210 772 228 768 252 C762 290 708 292 700 258 C640 270 598 350 570 470 C515 715 420 985 150 978 Z"/>
+    <use href="#f" x="285" y="6"/>
+    <path fill="#ffffff" d="M95 505 C290 500 370 462 520 462 C590 462 625 480 660 480 C695 480 735 462 805 462 C950 462 1030 500 1165 505 C1030 512 930 512 805 512 C735 512 695 520 660 520 C625 520 590 512 520 512 C390 512 290 514 95 505 Z"/>
+  </g>
+</svg>

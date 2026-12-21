@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+# REQ-SEC-003: a call starts the unit; nothing runs before it.
+[D-BUS Service]
+Name=it.michelebrami.sfos_flying_fish
+Exec=/bin/false
+User=defaultuser
+SystemdService=sfos-flying-fish-helper.service

@@ -1,0 +1,10 @@
+# -*- mode: sh -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+# REQ-SEC-006: the one name on the system bus that the application talks to.
+
+# x-sailjail-description = Control Flying Fish
+# x-sailjail-long-description = Start and stop the screen mirroring server and show its password
+
+dbus-system.talk it.michelebrami.sfos_flying_fish
+dbus-system.broadcast it.michelebrami.sfos_flying_fish=it.michelebrami.sfos_flying_fish.*@/*

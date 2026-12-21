@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+# REQ-SEC-003, REQ-SEC-006: started by the first call on the system bus, never at boot.
+[Unit]
+Description=Flying Fish privileged part
+Wants=sfos-flying-fish-net.path
+
+[Service]
+Type=dbus
+BusName=it.michelebrami.sfos_flying_fish
+ExecStart=/usr/libexec/sfos-flying-fish/sfos-flying-fish-helper
+Restart=on-failure
+RestartSec=1
+
+# The device user, not root. The two capabilities are used once, at the start, to leave the
+# groups of that user for the one needed, and are then given up.
+User=defaultuser
+Group=privileged
+AmbientCapabilities=CAP_SETGID CAP_SETPCAP
+CapabilityBoundingSet=CAP_SETGID CAP_SETPCAP
+NoNewPrivileges=yes
+
+# HOME is set by the service manager from the user.
+Environment=XDG_RUNTIME_DIR=/run/user/100000
+Environment=WAYLAND_DISPLAY=/run/display/wayland-0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/100000/dbus/user_bus_socket
+
+# /dev/uinput is needed, so no PrivateDevices.
+ProtectSystem=strict
+ReadWritePaths=/run/sfos-flying-fish /run/user/100000
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes

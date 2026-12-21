@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+# REQ-SEC-003: the network part starts when the server makes its socket, not before.
+[Unit]
+Description=Flying Fish server socket
+BindsTo=sfos-flying-fish-helper.service
+PartOf=sfos-flying-fish-helper.service
+After=sfos-flying-fish-helper.service
+
+[Path]
+PathExists=/run/sfos-flying-fish/link.sock
+Unit=sfos-flying-fish-net.service

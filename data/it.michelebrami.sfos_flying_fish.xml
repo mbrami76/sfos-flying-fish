@@ -1,0 +1,30 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Copyright (C) 2026 Michele Brami -->
+<!-- REQ-SEC-003, REQ-SEC-004, REQ-FUNC-003: control interface of the privileged part.
+     Callers are limited to the device user by the bus policy. -->
+<node name="/it/michelebrami/sfos_flying_fish">
+  <interface name="it.michelebrami.sfos_flying_fish">
+    <!-- Starts the server; the status shows the password for this run. The caller that started a
+         run owns it: the server stops when that caller leaves the bus. The reply tells whether
+         this caller is the owner. -->
+    <method name="Start">
+      <arg name="owner" type="b" direction="out"/>
+    </method>
+    <!-- Stops the server at any time and ends a connected session. -->
+    <method name="Stop"/>
+    <!-- Keys: running (b), password (s), addresses (as), fingerprint (s), connected (b),
+         peer (s), textMode (s: unicode or ascii), forceAscii (b), stopReason (s: none, requested,
+         too-many-failures, shutting-down or owner-gone), version (s). The password is empty while stopped. -->
+    <method name="GetStatus">
+      <arg name="status" type="a{sv}" direction="out"/>
+    </method>
+    <!-- Forces ASCII text input regardless of what the focused field accepts. -->
+    <method name="SetForceAscii">
+      <arg name="force" type="b" direction="in"/>
+    </method>
+    <!-- Emitted whenever one of the values of GetStatus changes. -->
+    <signal name="StatusChanged"/>
+  </interface>
+</node>

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+# REQ-SEC-006: the folder of the socket between the two parts. The group bit gives the socket
+# the group of the network part, so the privileged part needs no group for it.
+d /run/sfos-flying-fish 2750 defaultuser phonemirror -

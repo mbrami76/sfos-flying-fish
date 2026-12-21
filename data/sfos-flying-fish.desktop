@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Michele Brami
+
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Name=Flying Fish
+Exec=sfos-flying-fish
+Icon=sfos-flying-fish
+
+[X-Sailjail]
+# REQ-SEC-006
+Permissions=FlyingFish;Notifications
+OrganizationName=it.michelebrami
+ApplicationName=sfos-flying-fish
