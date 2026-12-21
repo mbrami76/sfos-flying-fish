@@ -37,6 +37,16 @@ jobs:
         with:
           persist-credentials: false
 
+      # The SDK image holds the targets of all three architectures and is larger than the free space
+      # of the runner's disk. Software of the runner image that the build does not use is removed
+      # before the image is pulled.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force
+          df -h /
+
       # Only the committed files, without .git: the SDK would otherwise add the branch, a time stamp and
       # the commit hash to the package version, which is the one in the spec.
       - name: Export the sources
