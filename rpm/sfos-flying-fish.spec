@@ -4,8 +4,8 @@
 Name:       sfos-flying-fish
 Summary:    Screen mirroring and control from a PC browser
 # The only place that holds the version; common.pri reads it.
-Version:    0.1.0
-Release:    1
+Version:    0.1.1
+Release:    0.rc1
 # The Sailfish OS package lint only accepts this spelling (GPL-3.0-or-later in the source files).
 License:    GPLv3+
 URL:        https://github.com/mbrami76/sfos-flying-fish
@@ -151,5 +151,8 @@ fi
 /usr/lib/tmpfiles.d/%{name}.conf
 
 %changelog
+* Tue Dec 22 2026 Michele Brami <info@michelebrami.it> - 0.1.1-0.rc1
+- Release candidate: the first version released on GitHub.
+
 * Sun Dec 20 2026 Michele Brami <info@michelebrami.it> - 0.1.0-1
 - First release.
